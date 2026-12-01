@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, ChevronLeft, ChevronRight, List, Printer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { MathText } from "@/components/notebook/math-text";
 import {
   notebookPages,
   type NotebookBlock,
@@ -123,12 +124,15 @@ function NotebookViewer() {
           <div className="reader-toolbar print-hidden">
             <div className="reader-location" aria-live="polite">
               <span className="reader-section">{activePage.section}</span>
-              <span className="reader-divider" aria-hidden="true">/</span>
+              <span className="reader-divider" aria-hidden="true">
+                /
+              </span>
               <span>{activePage.label}</span>
             </div>
             <div className="reader-controls">
               <span className="reader-page-number">
-                {String(activeIndex + 1).padStart(2, "0")} / {String(notebookPages.length).padStart(2, "0")}
+                {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(notebookPages.length).padStart(2, "0")}
               </span>
               <Button
                 type="button"
@@ -145,7 +149,9 @@ function NotebookViewer() {
                 type="button"
                 variant="outline"
                 size="icon"
-                onClick={() => setActiveIndex((current) => Math.min(notebookPages.length - 1, current + 1))}
+                onClick={() =>
+                  setActiveIndex((current) => Math.min(notebookPages.length - 1, current + 1))
+                }
                 disabled={activeIndex === notebookPages.length - 1}
                 aria-label="الصفحة التالية"
                 title="الصفحة التالية"
@@ -159,7 +165,9 @@ function NotebookViewer() {
             <PageSheet page={activePage} pageNumber={activeIndex + 1} />
           </div>
           <div className="reader-bottom print-hidden">
-            <span>صفحة {activeIndex + 1} من {notebookPages.length}</span>
+            <span>
+              صفحة {activeIndex + 1} من {notebookPages.length}
+            </span>
             <div className="bottom-navigation">
               <Button
                 type="button"
@@ -174,7 +182,9 @@ function NotebookViewer() {
                 type="button"
                 variant="ghost"
                 size="sm"
-                onClick={() => setActiveIndex((current) => Math.min(notebookPages.length - 1, current + 1))}
+                onClick={() =>
+                  setActiveIndex((current) => Math.min(notebookPages.length - 1, current + 1))
+                }
                 disabled={activeIndex === notebookPages.length - 1}
               >
                 التالي <ChevronLeft aria-hidden="true" />
@@ -198,11 +208,13 @@ function PageSheet({ page, pageNumber }: { page: NotebookPage; pageNumber: numbe
     <article className={`notebook-sheet ${pageNumber === 1 ? "notebook-sheet--cover" : ""}`}>
       <div className="paper-content">
         <header className="sheet-heading">
-          <div className="sheet-topline">
-            <span>كشكول المراجعة والشرح</span>
-            <span>٣ ثانوي · {String(pageNumber).padStart(2, "0")}</span>
+          <div className="sheet-titlebar">
+            <span className="titlebar-unit">{page.section}</span>
+            <span className="titlebar-dot" aria-hidden="true" />
+            <span className="titlebar-lesson">{page.label}</span>
+            <span className="titlebar-dot" aria-hidden="true" />
+            <span className="titlebar-page">صفحة {pageNumber.toLocaleString("ar-EG")}</span>
           </div>
-          <p className="sheet-section">{page.section}</p>
           <h2>{page.title}</h2>
           {page.subtitle ? <p className="sheet-subtitle">{page.subtitle}</p> : null}
         </header>
@@ -212,26 +224,41 @@ function PageSheet({ page, pageNumber }: { page: NotebookPage; pageNumber: numbe
           ))}
         </div>
         <footer className="sheet-footer">
+          <span>كشكول التفاضل والتكامل · ٣ ثانوي</span>
           <span>بالراحة… خطوة خطوة</span>
-          <span>مراجعة + فهم + تدريب</span>
         </footer>
       </div>
     </article>
   );
 }
 
+function FinalAnswer({ value }: { value: string }) {
+  return (
+    <p className="final-answer">
+      <span className="final-answer__label">الناتج النهائي</span>
+      <MathText value={value} className="final-answer__value" />
+    </p>
+  );
+}
+
 function NotebookBlockView({ block }: { block: NotebookBlock }) {
-  if (block.kind === "text") {
-    return <p className="notebook-paragraph">{block.text}</p>;
+  if (block.kind === "rule") {
+    return (
+      <div className="rule-line">
+        {block.title ? <span className="rule-line__title">{block.title}: </span> : null}
+        <MathText value={block.text} />
+      </div>
+    );
   }
 
   if (block.kind === "formula-list") {
     return (
       <div className="formula-table">
+        {block.title ? <h3 className="block-title">{block.title}</h3> : null}
         {block.rows.map((row) => (
           <div className="formula-row" key={`${row.label}-${row.formula}`}>
             <strong>{row.label}</strong>
-            <span className="formula-text" dir="ltr">{row.formula}</span>
+            <MathText value={row.formula} className="formula-text" />
           </div>
         ))}
       </div>
@@ -240,28 +267,39 @@ function NotebookBlockView({ block }: { block: NotebookBlock }) {
 
   if (block.kind === "note") {
     return (
-      <aside className={`sticky-note sticky-note--${block.tone}`}>
-        <h3>{block.title}</h3>
-        <p>{block.text}</p>
-      </aside>
+      <p className={`margin-note margin-note--${block.tone}`}>
+        <span className="margin-note__icon" aria-hidden="true">
+          {block.tone === "trick" ? "★" : "📎"}
+        </span>
+        <span>
+          <strong className="margin-note__title">{block.title}: </strong>
+          <MathText value={block.text} />
+        </span>
+      </p>
     );
   }
 
   if (block.kind === "example") {
+    const split = block.methods.length === 2;
     return (
       <section className="example-block">
         <div className="example-heading">
-          <span className="example-number">مثال {block.number}</span>
+          <span className="example-number">مثال {block.number.toLocaleString("ar-EG")}</span>
+          <span className="example-title">{block.title}</span>
           <span className="example-level">{block.level}</span>
         </div>
-        <h3>{block.title}</h3>
-        <div className="problem-line" dir="ltr">{block.problem}</div>
-        {block.methods.map((method) => (
-          <div className="worked-method" key={method.label}>
-            <h4>{method.label}</h4>
-            <TeachingSteps steps={method.steps} />
-          </div>
-        ))}
+        <div className="problem-line">
+          <MathText value={block.problem} />
+        </div>
+        <div className={`methods ${split ? "methods--split" : ""}`}>
+          {block.methods.map((method) => (
+            <div className="worked-method" key={method.label}>
+              <h4>{method.label}</h4>
+              <TeachingSteps steps={method.steps} />
+            </div>
+          ))}
+        </div>
+        <FinalAnswer value={block.answer} />
       </section>
     );
   }
@@ -271,8 +309,8 @@ function NotebookBlockView({ block }: { block: NotebookBlock }) {
       <ol className="exercise-list">
         {block.items.map((item) => (
           <li key={item.number}>
-            <span className="exercise-number">{item.number}</span>
-            <span>{item.problem}</span>
+            <span className="exercise-number">{item.number.toLocaleString("ar-EG")}</span>
+            <MathText value={item.problem} />
             <span className="answer-writing-line" aria-hidden="true" />
           </li>
         ))}
@@ -285,14 +323,11 @@ function NotebookBlockView({ block }: { block: NotebookBlock }) {
       {block.items.map((item) => (
         <section className="solution-item" key={item.number}>
           <div className="solution-heading">
-            <span>سؤال {item.number}</span>
-            <span className="problem-line" dir="ltr">{item.problem}</span>
+            <span className="example-number">سؤال {item.number.toLocaleString("ar-EG")}</span>
+            <MathText value={item.problem} className="solution-problem" />
           </div>
           <TeachingSteps steps={item.steps} />
-          <p className="answer-line">
-            <span>الناتج</span>
-            <strong dir="ltr">{item.answer}</strong>
-          </p>
+          <FinalAnswer value={item.answer} />
         </section>
       ))}
     </div>
@@ -301,14 +336,24 @@ function NotebookBlockView({ block }: { block: NotebookBlock }) {
 
 function TeachingSteps({ steps }: { steps: TeachingStep[] }) {
   return (
-    <div className="teaching-steps">
-      {steps.map((step, index) =>
-        step.kind === "formula" ? (
-          <p className="worked-formula" dir="ltr" key={`formula-${index}`}>{step.value}</p>
-        ) : (
-          <p className="worked-copy" key={`text-${index}`}>{step.text}</p>
-        ),
-      )}
-    </div>
+    <ol className="teaching-steps">
+      {steps.map((step, index) => (
+        <li className={`teaching-step teaching-step--${step.kind}`} key={`${step.kind}-${index}`}>
+          <span className="step-number" aria-label={`خطوة ${index + 1}`}>
+            {(index + 1).toLocaleString("ar-EG")}
+          </span>
+          {step.kind === "formula" ? (
+            <span className="step-body">
+              <MathText value={step.value} className="worked-formula" />
+              {step.side ? <span className="side-op">{step.side}</span> : null}
+            </span>
+          ) : (
+            <span className="step-body worked-copy">
+              <MathText value={step.text} />
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }
