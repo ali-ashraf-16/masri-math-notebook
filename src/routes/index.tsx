@@ -14,16 +14,16 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "كشكول التفاضل والتكامل | مراجعة واشتقاق الدوال المثلثية" },
+      { title: "كشكول التفاضل والتكامل | الاشتقاق الضمني والبارامتري" },
       {
         name: "description",
         content:
-          "كشكول عربي تفاعلي للصف الثالث الثانوي: مراجعة تراكمية في حساب المثلثات والتفاضل، وشرح اشتقاق الدوال المثلثية مع أمثلة واختبار ذاتي.",
+          "كشكول عربي تفاعلي للصف الثالث الثانوي: الدرس الأول: الاشتقاق الضمني والبارامتري، بشرح بالعامية وأمثلة متدرجة واختبار ذاتي بحلوله.",
       },
       { property: "og:title", content: "كشكول التفاضل والتكامل" },
       {
         property: "og:description",
-        content: "مراجعة تراكمية وشرح اشتقاق الدوال المثلثية في صفحات مدرسية قابلة للطباعة.",
+        content: "شرح الاشتقاق الضمني والبارامتري في صفحات كشكول قابلة للطباعة.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -284,7 +284,9 @@ function NotebookBlockView({ block }: { block: NotebookBlock }) {
     return (
       <section className="example-block">
         <div className="example-heading">
-          <span className="example-number">مثال {block.number.toLocaleString("ar-EG")}</span>
+          <span className="example-number">
+            {block.number === 0 ? "تمهيد" : `مثال ${block.number.toLocaleString("ar-EG")}`}
+          </span>
           <span className="example-title">{block.title}</span>
           <span className="example-level">{block.level}</span>
         </div>
