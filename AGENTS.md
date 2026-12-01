@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Keep lesson copy and page sequence in typed static data, separate from the viewer, so instructional edits do not entangle navigation or print behavior.
