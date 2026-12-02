@@ -1,8 +1,17 @@
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, ChevronLeft, ChevronRight, List, Printer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { MathText } from "@/components/notebook/math-text";
 import {
   notebookPages,
@@ -32,14 +41,33 @@ export const Route = createFileRoute("/")({
   component: NotebookViewer,
 });
 
+type PrintScope = "all" | "section" | "page";
+
 function NotebookViewer() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [contentsOpen, setContentsOpen] = useState(false);
+  const [printScope, setPrintScope] = useState<PrintScope>("all");
   const activePage = notebookPages[activeIndex];
 
   if (!activePage) return null;
 
   const sections = [...new Set(notebookPages.map((page) => page.section))];
+  const printPages = notebookPages
+    .map((page, index) => ({ page, pageNumber: index + 1 }))
+    .filter(({ page, pageNumber }) =>
+      printScope === "all"
+        ? true
+        : printScope === "section"
+          ? page.section === activePage.section
+          : pageNumber === activeIndex + 1,
+    );
+
+  const printNotebook = async (scope: PrintScope) => {
+    flushSync(() => setPrintScope(scope));
+    if (document.fonts?.ready) await document.fonts.ready;
+    requestAnimationFrame(() => window.print());
+  };
+
   const selectPage = (index: number) => {
     setActiveIndex(index);
     setContentsOpen(false);
@@ -58,16 +86,32 @@ function NotebookViewer() {
           </div>
         </div>
         <div className="topbar-actions">
-          <Button
-            type="button"
-            variant="outline"
-            className="print-action"
-            onClick={() => window.print()}
-            title="طباعة الكشكول أو حفظه PDF"
-          >
-            <Printer aria-hidden="true" />
-            <span>اطبع / احفظ PDF</span>
-          </Button>
+          <DropdownMenu dir="rtl">
+            <DropdownMenuTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                className="print-action"
+                title="طباعة الكشكول أو حفظه PDF"
+              >
+                <Printer aria-hidden="true" />
+                <span>اطبع / احفظ PDF</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="print-menu">
+              <DropdownMenuLabel>تطبع إيه؟</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => void printNotebook("all")}>
+                كل الدروس مجمعة ({notebookPages.length} صفحة + فهرس)
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => void printNotebook("section")}>
+                الجزء الحالي بس: {activePage.section}
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => void printNotebook("page")}>
+                الصفحة الحالية بس (صفحة {activeIndex + 1})
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button
             type="button"
             variant="outline"
@@ -195,11 +239,53 @@ function NotebookViewer() {
       </div>
 
       <div className="print-pages" aria-hidden="true">
-        {notebookPages.map((page, index) => (
-          <PageSheet key={`print-${page.id}`} page={page} pageNumber={index + 1} />
+        {printScope === "all" ? <PrintContentsSheet sections={sections} /> : null}
+        {printPages.map(({ page, pageNumber }) => (
+          <PageSheet key={`print-${page.id}`} page={page} pageNumber={pageNumber} />
         ))}
       </div>
     </div>
+  );
+}
+
+function PrintContentsSheet({ sections }: { sections: string[] }) {
+  return (
+    <article className="notebook-sheet print-contents-sheet">
+      <div className="paper-content">
+        <header className="sheet-heading">
+          <div className="sheet-titlebar">
+            <span className="titlebar-unit">كشكول التفاضل والتكامل</span>
+            <span className="titlebar-dot" aria-hidden="true" />
+            <span className="titlebar-lesson">كل الدروس مجمعة</span>
+          </div>
+          <h2>فهرس الكشكول</h2>
+        </header>
+        <div className="print-contents">
+          {sections.map((section) => (
+            <section key={section} className="print-contents__section">
+              <h3 className="block-title">{section}</h3>
+              <ol>
+                {notebookPages.map((page, index) =>
+                  page.section === section ? (
+                    <li key={page.id}>
+                      <span className="print-contents__label">{page.label}</span>
+                      <span className="print-contents__dots" aria-hidden="true" />
+                      <span className="print-contents__page">
+                        {(index + 1).toLocaleString("ar-EG")}
+                      </span>
+                    </li>
+                  ) : null,
+                )}
+              </ol>
+            </section>
+          ))}
+        </div>
+        <footer className="sheet-footer">
+          <span>كشكول التفاضل والتكامل · ٣ ثانوي</span>
+          <span>بالراحة… خطوة خطوة</span>
+        </footer>
+      </div>
+    </article>
   );
 }
 
