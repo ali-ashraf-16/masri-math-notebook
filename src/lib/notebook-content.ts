@@ -53,13 +53,13 @@ const formula = (value: string, side?: string): TeachingStep =>
   side ? { kind: "formula", value, side } : { kind: "formula", value };
 
 export const notebookPages: NotebookPage[] = [
-  // ───────── الدرس الأول: اشتقاق الدوال المثلثية ─────────
+  // ───────── الدرس التمهيدي: اشتقاق الدوال المثلثية ─────────
 {
     id: "trig-cover",
-    section: "الدرس الأول · المدخل والمراجعة",
-    label: "بداية الدرس الأول",
+    section: "الدرس التمهيدي · المدخل والمراجعة",
+    label: "بداية الدرس التمهيدي",
     title: "اشتقاق الدوال المثلثية",
-    subtitle: "الدرس الأول · مراجعة تراكمية + مشتقات جا وجتا وظا وظتا وقا وقتا",
+    subtitle: "الدرس التمهيدي · مراجعة تراكمية + مشتقات جا وجتا وظا وظتا وقا وقتا",
     blocks: [
       {
         kind: "rule",
@@ -95,7 +95,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "trig-trig-review",
-    section: "الدرس الأول · المدخل والمراجعة",
+    section: "الدرس التمهيدي · المدخل والمراجعة",
     label: "قوانين المثلثات",
     title: "المراجعة التراكمية: حساب المثلثات",
     subtitle: "نلمّ الأساس اللي هنبني عليه الاشتقاق",
@@ -132,7 +132,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "trig-previous-rules",
-    section: "الدرس الأول · المدخل والمراجعة",
+    section: "الدرس التمهيدي · المدخل والمراجعة",
     label: "قوانين التفاضل السابقة",
     title: "المراجعة التراكمية: التفاضل",
     subtitle: "دي العدّة اللي هنشتغل بيها في كل مثال",
@@ -169,7 +169,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "trig-derivative-rules",
-    section: "الدرس الأول · اشتقاق الدوال المثلثية",
+    section: "الدرس التمهيدي · اشتقاق الدوال المثلثية",
     label: "جدول المشتقات",
     title: "اشتقاق الدوال المثلثية",
     subtitle: "الجدول الأساسي، والزاوية س بالراديان",
@@ -206,7 +206,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "trig-examples-one-two",
-    section: "الدرس الأول · اشتقاق الدوال المثلثية",
+    section: "الدرس التمهيدي · اشتقاق الدوال المثلثية",
     label: "أمثلة ١–٢",
     title: "من المباشر للمركّب البسيط",
     subtitle: "ابدأ بالقاعدة، وبعدين راقب الإشارة",
@@ -258,7 +258,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "trig-examples-three-four",
-    section: "الدرس الأول · اشتقاق الدوال المثلثية",
+    section: "الدرس التمهيدي · اشتقاق الدوال المثلثية",
     label: "أمثلة ٣–٤",
     title: "قاعدة السلسلة والمتطابقات",
     subtitle: "مشتقة اللي جوه عمرها ما تضيع",
@@ -311,7 +311,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "trig-examples-five-six",
-    section: "الدرس الأول · اشتقاق الدوال المثلثية",
+    section: "الدرس التمهيدي · اشتقاق الدوال المثلثية",
     label: "أمثلة ٥–٦",
     title: "القسمة والضرب: واختار الطريق الأقصر",
     subtitle: "مش كل دالة لازم نشتقها بشكلها الأصلي",
@@ -375,7 +375,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "trig-self-test",
-    section: "الدرس الأول · التدريب والحلول",
+    section: "الدرس التمهيدي · التدريب والحلول",
     label: "اختبر نفسك",
     title: "اختبر نفسك: من غير ما تبص على الحل",
     subtitle: "حل الأول في ورقة، وبعدين قلّب على الحلول النموذجية",
@@ -401,7 +401,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "trig-solutions-one-three",
-    section: "الدرس الأول · التدريب والحلول",
+    section: "الدرس التمهيدي · التدريب والحلول",
     label: "حلول ١–٣",
     title: "الحلول النموذجية: من ١ لـ ٣",
     subtitle: "خطوات واضحة قبل الناتج النهائي",
@@ -448,7 +448,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "trig-solutions-four-six",
-    section: "الدرس الأول · التدريب والحلول",
+    section: "الدرس التمهيدي · التدريب والحلول",
     label: "حلول ٤–٦",
     title: "الحلول النموذجية: من ٤ لـ ٦",
     subtitle: "حل مباشر، وبعده الطريق المختصر لما ينفع",
@@ -495,13 +495,13 @@ export const notebookPages: NotebookPage[] = [
       },
     ],
   },
-  // ───────── الدرس التاني: الاشتقاق الضمني والبارامتري ─────────
+  // ───────── الدرس الأول: الاشتقاق الضمني والبارامتري ─────────
 {
     id: "implicit-cover",
-    section: "الدرس التاني · المدخل والمراجعة",
-    label: "بداية الدرس التاني",
+    section: "الدرس الأول · المدخل والمراجعة",
+    label: "بداية الدرس الأول",
     title: "الاشتقاق الضمني والبارامتري",
-    subtitle: "الدرس التاني · الوحدة الأولى: الاشتقاق وتطبيقاته",
+    subtitle: "الوحدة الأولى: الاشتقاق وتطبيقاته · الدرس الأول",
     blocks: [
       {
         kind: "rule",
@@ -533,7 +533,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-previous-rules",
-    section: "الدرس التاني · المدخل والمراجعة",
+    section: "الدرس الأول · المدخل والمراجعة",
     label: "العدّة اللي هنحتاجها",
     title: "المراجعة التراكمية: قواعد الاشتقاق",
     subtitle: "من غير القواعد دي مفيش درس، راجعها كويس",
@@ -579,7 +579,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-implicit-idea",
-    section: "الدرس التاني · الاشتقاق الضمني",
+    section: "الدرس الأول · الاشتقاق الضمني",
     label: "صريحة ولا ضمنية؟",
     title: "الدالة الصريحة والعلاقة الضمنية",
     subtitle: "نفس الدالة ممكن تيجي بشكلين، والمشتقة واحدة",
@@ -634,7 +634,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-implicit-rule",
-    section: "الدرس التاني · الاشتقاق الضمني",
+    section: "الدرس الأول · الاشتقاق الضمني",
     label: "القاعدة الذهبية",
     title: "إزاي نشتق ضمنيًا؟",
     subtitle: "قاعدة واحدة بس، والباقي ترتيب",
@@ -681,7 +681,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-examples-one-two",
-    section: "الدرس التاني · الاشتقاق الضمني",
+    section: "الدرس الأول · الاشتقاق الضمني",
     label: "أمثلة ١–٢",
     title: "أول خطوة: المشتقة عند نقطة",
     subtitle: "مثال الكتاب الأول، وبعده مثال بتلات طرق",
@@ -741,7 +741,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-examples-three-four",
-    section: "الدرس التاني · الاشتقاق الضمني",
+    section: "الدرس الأول · الاشتقاق الضمني",
     label: "أمثلة ٣–٤",
     title: "زاوية المماس، ودوال مثلثية في ص",
     subtitle: "الضمني بيتقابل مع الهندسة ومع المثلثات",
@@ -804,7 +804,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-examples-five-six",
-    section: "الدرس التاني · الاشتقاق الضمني",
+    section: "الدرس الأول · الاشتقاق الضمني",
     label: "أمثلة ٥–٦",
     title: "اشتق بالنسبة لـ ص، ومماس رأسي",
     subtitle: "مش لازم دايمًا تشتق بالنسبة لـ س",
@@ -868,7 +868,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-example-seven",
-    section: "الدرس التاني · الاشتقاق الضمني",
+    section: "الدرس الأول · الاشتقاق الضمني",
     label: "مثال ٧ + مراجعة",
     title: "ربط بالتراكمي: مشتقة تحصيل دالتين",
     subtitle: "نفس فكرة السلسلة اللي بنينا عليها الضمني",
@@ -921,7 +921,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-parametric-idea",
-    section: "الدرس التاني · الاشتقاق البارامتري",
+    section: "الدرس الأول · الاشتقاق البارامتري",
     label: "يعني إيه بارامتر؟",
     title: "الاشتقاق البارامتري",
     subtitle: "س وص الاتنين بيتحركوا مع متغير تالت",
@@ -968,7 +968,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-examples-eight-nine",
-    section: "الدرس التاني · الاشتقاق البارامتري",
+    section: "الدرس الأول · الاشتقاق البارامتري",
     label: "أمثلة ٨–٩",
     title: "البارامتري عند قيمة معيّنة",
     subtitle: "مثالين الكتاب بطريقتين لكل واحد",
@@ -1028,7 +1028,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-examples-ten-eleven",
-    section: "الدرس التاني · الاشتقاق البارامتري",
+    section: "الدرس الأول · الاشتقاق البارامتري",
     label: "أمثلة ١٠–١١",
     title: "مشتقة دالة بالنسبة لدالة، ومماس أفقي ورأسي",
     subtitle: "أفكار الكتاب اللي بتيجي في الامتحان كتير",
@@ -1081,7 +1081,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-examples-twelve-thirteen",
-    section: "الدرس التاني · الاشتقاق البارامتري",
+    section: "الدرس الأول · الاشتقاق البارامتري",
     label: "أمثلة ١٢–١٣",
     title: "معادلة المماس والعمودي",
     subtitle: "آخر محطة: كل الأفكار في سؤال واحد",
@@ -1144,7 +1144,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-self-test",
-    section: "الدرس التاني · التدريب والحلول",
+    section: "الدرس الأول · التدريب والحلول",
     label: "اختبر نفسك (١)",
     title: "اختبر نفسك: من غير ما تبص على الحل",
     subtitle: "الأسئلة لامّة لكل أفكار الدرس. حل في ورقة وبعدين قلّب",
@@ -1168,7 +1168,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-self-test-two",
-    section: "الدرس التاني · التدريب والحلول",
+    section: "الدرس الأول · التدريب والحلول",
     label: "اختبر نفسك (٢)",
     title: "اختبر نفسك: الجزء التاني",
     subtitle: "البارامتري، ودالة بالنسبة لدالة، وأفكار الامتحانات",
@@ -1193,7 +1193,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-solutions-one-three",
-    section: "الدرس التاني · التدريب والحلول",
+    section: "الدرس الأول · التدريب والحلول",
     label: "حلول ١–٣",
     title: "الحلول النموذجية: من ١ لـ ٣",
     subtitle: "كل الطرق الممكنة، والناتج في الآخر",
@@ -1243,7 +1243,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-solutions-four-six",
-    section: "الدرس التاني · التدريب والحلول",
+    section: "الدرس الأول · التدريب والحلول",
     label: "حلول ٤–٦",
     title: "الحلول النموذجية: من ٤ لـ ٦",
     subtitle: "الضمني بالنسبة لـ ص، والهندسة، والبارامتري",
@@ -1294,7 +1294,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-solutions-seven-nine",
-    section: "الدرس التاني · التدريب والحلول",
+    section: "الدرس الأول · التدريب والحلول",
     label: "حلول ٧–٩",
     title: "الحلول النموذجية: من ٧ لـ ٩",
     subtitle: "مماس بارامتري، أفقي ورأسي، ودالة بالنسبة لدالة",
@@ -1358,7 +1358,7 @@ export const notebookPages: NotebookPage[] = [
   },
   {
     id: "implicit-solutions-ten-eleven",
-    section: "الدرس التاني · التدريب والحلول",
+    section: "الدرس الأول · التدريب والحلول",
     label: "حلول ١٠–١١",
     title: "الحلول النموذجية: ١٠ و ١١",
     subtitle: "مماسات موازية، وتحصيل دالتين",
@@ -1408,7 +1408,7 @@ export const notebookPages: NotebookPage[] = [
         kind: "note",
         tone: "pin",
         title: "الخطوة الجاية",
-        text: "الدرس الجاي: المشتقات العليا للدالة (المشتقة التانية والتالتة)، وهنستخدم فيه كل اللي اتعلمناه هنا في الضمني والبارامتري.",
+        text: "الدرس التاني: المشتقات العليا للدالة (المشتقة التانية والتالتة)، وهنستخدم فيه كل اللي اتعلمناه هنا في الضمني والبارامتري.",
       },
     ],
   },
